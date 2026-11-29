@@ -109,28 +109,11 @@ const MajorClients = () => {
               <div className={styles.dotRight} />
             </div>
           </div>
-          <div className={`${styles.gridBox} ${styles.grid4}`}>
-            {MAJOR_CLIENTS.map((c, i) => (
-              <LogoCard
-                key={c.name}
-                {...c}
-                isLastRow={i >= MAJOR_CLIENTS.length - 4}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* TIER 2 — UNDER THE APPROVAL OF */}
-        <div className={styles.tierContainer}>
           <div className={`${styles.gridBox} ${styles.grid5}`}>
-            {APPROVALS.map((c, i) => (
-              <LogoCard
-                key={c.name}
-                {...c}
-                isLastRow={i >= 10}
-              />
+            {[...MAJOR_CLIENTS, ...APPROVALS].map((c) => (
+              <LogoCard key={c.name} {...c} />
             ))}
-            <div className={`${styles.logoCell} ${styles.noBottomBorder}`}>
+            <div className={styles.logoCell}>
               <span className={styles.moreText}>{t('home.majorClients.andMore')}</span>
             </div>
           </div>
