@@ -122,11 +122,6 @@ const MajorClients = () => {
 
         {/* TIER 2 — UNDER THE APPROVAL OF */}
         <div className={styles.tierContainer}>
-          <div className={styles.tierHeader}>
-            <div className={styles.headerLine}></div>
-            <h3 className={styles.tierTitleSmall}>{t('home.majorClients.tier2')}</h3>
-            <div className={styles.headerLine}></div>
-          </div>
           <div className={`${styles.gridBox} ${styles.grid5}`}>
             {APPROVALS.map((c, i) => (
               <LogoCard
