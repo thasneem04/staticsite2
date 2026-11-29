@@ -118,6 +118,12 @@
   object-fit: contain;
 }
 
+/* Tall / square logos get extra height; negative margin keeps the cell size unchanged */
+.logoImgTall {
+  max-height: 68px;
+  margin: -10px 0;
+}
+
 .logoFallbackText {
   font-weight: 800;
   font-size: 1.1rem;

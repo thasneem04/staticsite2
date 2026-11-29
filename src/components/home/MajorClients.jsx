@@ -6,7 +6,7 @@ import styles from './MajorClients.module.css';
 /* ──────────────────────────────────────────────────────────────
    LogoCard — renders an img with a styled-text fallback
 ────────────────────────────────────────────────────────────── */
-const LogoCard = ({ name, logoUrl, sub, color, isLastRow }) => {
+const LogoCard = ({ name, logoUrl, sub, color, isLastRow, tall }) => {
   const [imgOk, setImgOk] = useState(true);
 
   return (
@@ -15,7 +15,7 @@ const LogoCard = ({ name, logoUrl, sub, color, isLastRow }) => {
         <img
           src={logoUrl}
           alt={name}
-          className={styles.logoImg}
+          className={`${styles.logoImg} ${tall ? styles.logoImgTall : ''}`}
           onError={() => setImgOk(false)}
           loading="lazy"
         />
@@ -48,15 +48,15 @@ const MAJOR_CLIENTS = [
 
 const APPROVALS = [
   { name: 'Saudi Aramco',    logoUrl: '/images/logos/brands/aramco.png',       color: '#006000' },
-  { name: 'SABIC',           logoUrl: null,        color: '#005E9D' },
+  { name: 'SABIC',           logoUrl: '/images/logos/brands/sabic.png', color: '#005E9D' },
   { name: 'MARAFIQ',         logoUrl: '/images/logos/brands/marafiq.png',         color: '#006837' },
   { name: "MA'ADEN",         logoUrl: '/images/logos/brands/maaden.png',    color: '#C8102E' },
-  { name: 'SADARA',          logoUrl: null,         color: '#003478' },
-  { name: 'Saudi Energy',    logoUrl: null,         color: '#00843D' },
+  { name: 'SADARA',          logoUrl: '/images/logos/brands/sadara.png', color: '#003478' },
+  { name: 'Saudi Energy',    logoUrl: '/images/logos/brands/saudi-energy.png', color: '#00843D', tall: true },
   { name: 'NWC',             logoUrl: '/images/logos/brands/nwc.png',         color: '#005DAA' },
-  { name: 'NEOM',            logoUrl: null,         color: '#B59B6A' },
-  { name: 'Royal Commission',logoUrl: null,         color: '#006837' },
-  { name: 'MODON',           logoUrl: null,         color: '#00558B' },
+  { name: 'NEOM',            logoUrl: '/images/logos/brands/neom.png', color: '#B59B6A', tall: true },
+  { name: 'Royal Commission',logoUrl: '/images/logos/brands/royal-commission.png', color: '#006837', tall: true },
+  { name: 'MODON',           logoUrl: '/images/logos/brands/modon.png', color: '#00558B' },
   { name: 'Baker Hughes',    logoUrl: null, color: '#CC0000' },
   { name: 'Schlumberger',    logoUrl: '/images/logos/brands/slb.png', color: '#009DDC' },
   { name: 'Halliburton',     logoUrl: '/images/logos/brands/halliburton.png', color: '#E31837' },
@@ -70,13 +70,13 @@ const SUPPLIERS = [
   { name: 'Rockwell Automation', logoUrl: '/images/logos/brands/rockwell-automation.png', color: '#E2001A' },
   { name: 'Omni®',            logoUrl: '/images/logos/brands/omni.png',             color: '#D31245' },
   { name: 'Weidmüller',       logoUrl: '/images/logos/brands/weidmuller.png',     color: '#F08B1D' },
-  { name: 'PHOENIX CONTACT',  logoUrl: null,     color: '#000000' },
+  { name: 'PHOENIX CONTACT',  logoUrl: '/images/logos/brands/phoenix-contact.png', color: '#000000' },
   { name: 'TRINITY',          logoUrl: null,             color: '#1B3F8B' },
   { name: 'Schneider Electric',logoUrl: '/images/logos/schneider.svg', color: '#3DCD58' },
-  { name: 'RITTAL',           logoUrl: null,              color: '#E2001A' },
+  { name: 'RITTAL',           logoUrl: '/images/logos/brands/rittal.png', color: '#E2001A', tall: true },
   { name: 'ABU NAYYAN',       logoUrl: '/images/logos/brands/abunayyan.png',             color: '#658B35' },
   { name: 'ABDUL KAREEM',     logoUrl: null,             color: '#C8102E' },
-  { name: 'MIRAN',            logoUrl: null,             color: '#006341' },
+  { name: 'MIRAN',            logoUrl: '/images/logos/brands/miran.png', color: '#006341', tall: true },
   { name: 'B&R',              logoUrl: '/images/logos/brands/br.png',               color: '#000000' },
   { name: 'PEPPERL+FUCHS',    logoUrl: '/images/logos/brands/pepperl-fuchs.png',    color: '#008566' },
 ];
